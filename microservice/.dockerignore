@@ -1,0 +1,9 @@
+node_modules/
+dist/
+coverage/
+coverage-e2e/
+data/
+*.sqlite
+*.sqlite-journal
+.env
+.env.*

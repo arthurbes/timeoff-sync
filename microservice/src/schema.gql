@@ -1,0 +1,40 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type TimeOffRequest {
+  id: ID!
+  employeeId: String!
+  locationId: String!
+  days: Float!
+  status: String!
+  createdAt: DateTime!
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+type TimeOffBalance {
+  id: ID!
+  availableBalance: Float!
+  reservedBalance: Float!
+  version: Int!
+}
+
+type EmployeeDashboard {
+  employeeId: String!
+  locationId: String!
+  balances: TimeOffBalance!
+  history: [TimeOffRequest!]!
+}
+
+type Query {
+  getEmployeeDashboard(employeeId: String!, locationId: String!): EmployeeDashboard!
+}
+
+type Mutation {
+  requestTimeOff(employeeId: String!, locationId: String!, days: Float!, idempotencyKey: String!): TimeOffRequest!
+  reviewTimeOffRequest(requestId: String!, managerId: String!, status: String!, idempotencyKey: String!): TimeOffRequest!
+}

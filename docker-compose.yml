@@ -1,0 +1,42 @@
+version: '3.8'
+
+services:
+  timeoff-microservice:
+    build:
+      context: ./microservice
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./microservice:/usr/src/app
+      - /usr/src/app/node_modules
+      - sqlite_data:/usr/src/app/data
+    environment:
+      - NODE_ENV=development
+      - HCM_API_URL=http://mock-hcm:4000
+    depends_on:
+      - mock-hcm
+    networks:
+      - timeoff-network
+
+  mock-hcm:
+    build:
+      context: ./mock-hcm
+      dockerfile: Dockerfile
+    ports:
+      - "4000:4000"
+    volumes:
+      - ./mock-hcm:/usr/src/app
+      - /usr/src/app/node_modules
+    environment:
+      - NODE_ENV=development
+      - TIMEOFF_MICROSERVICE_URL=http://timeoff-microservice:3000
+    networks:
+      - timeoff-network
+
+volumes:
+  sqlite_data:
+
+networks:
+  timeoff-network:
+    driver: bridge
